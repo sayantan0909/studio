@@ -6,6 +6,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
+import { AppProviders } from "@/components/providers/app-providers";
 
 const ptSans = PT_Sans({
   subsets: ['latin'],
@@ -35,7 +36,9 @@ export default function RootLayout({
         <MainProviders>
           <div className="relative flex min-h-dvh flex-col bg-background">
             <Header />
-            <main className="flex-1">{children}</main>
+            <AppProviders>
+              <main className="flex-1 pb-24">{children}</main>
+            </AppProviders>
             <Footer />
           </div>
           <Toaster />
