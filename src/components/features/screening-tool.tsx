@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -11,6 +12,7 @@ import { screeningQuestionnaires, answerOptions, Questionnaire, getRecommendatio
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Calendar, BookOpen, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 
 const QuestionnaireCarousel = ({ questionnaire, onComplete }: { questionnaire: Questionnaire; onComplete: (score: number, answers: { questionId: string; value: number }[]) => void }) => {
     const [api, setApi] = useState<CarouselApi>();
@@ -45,7 +47,10 @@ const QuestionnaireCarousel = ({ questionnaire, onComplete }: { questionnaire: Q
     const progress = (current / totalQuestions) * 100;
 
     return (
-        <div>
+        <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+        >
             <Progress value={progress} className="w-full mb-4" />
             <Carousel setApi={setApi} opts={{ watchDrag: false, duration: 20 }}>
                 <CarouselContent>
@@ -74,7 +79,7 @@ const QuestionnaireCarousel = ({ questionnaire, onComplete }: { questionnaire: Q
              <p className="text-xs text-muted-foreground text-center mt-4">
                 Over the last 2 weeks, how often have you been bothered by these problems?
             </p>
-        </div>
+        </motion.div>
     );
 };
 
@@ -82,8 +87,6 @@ const ResultScreen = ({ score, questionnaireId, onRetake }: { score: number; que
     const getRiskCategory = () => {
         if (score <= 5) return 'Low Risk';
         if (score <= 10) return 'Moderate Risk';
-        // For PHQ-9, scores 11-27 are in different categories, but for simplicity we'll group them.
-        // For GAD-7, 11+ is severe anxiety.
         return 'High Risk';
     };
 
@@ -107,37 +110,39 @@ const ResultScreen = ({ score, questionnaireId, onRetake }: { score: number; que
     }, []);
 
     return (
-        <Card>
-            <CardHeader className="text-center">
-                <CardTitle>Your Result</CardTitle>
-                <CardDescription>Based on your answers for the {questionnaireId.toUpperCase()} questionnaire.</CardDescription>
-            </CardHeader>
-            <CardContent className="text-center space-y-4">
-                <p className="text-6xl font-bold">{score}</p>
-                <p className={`text-2xl font-semibold ${riskCategory === 'High Risk' ? 'text-destructive' : riskCategory === 'Moderate Risk' ? 'text-yellow-600' : 'text-green-600'}`}>
-                    {riskCategory}
-                </p>
-                <div className="p-4 bg-muted rounded-md border text-left">
-                    <h4 className="font-semibold mb-2">Recommendations:</h4>
-                    <p className="text-muted-foreground">{recommendations}</p>
-                </div>
-            </CardContent>
-            <CardFooter className='flex-col sm:flex-row justify-center gap-4'>
-                <Button asChild variant="outline">
-                    <Link href="/counselor-booking">
-                        <Calendar className="mr-2 h-4 w-4" /> Book Counselor
-                    </Link>
-                </Button>
-                <Button asChild>
-                    <Link href="/resources">
-                       <BookOpen className="mr-2 h-4 w-4" /> View Resources
-                    </Link>
-                </Button>
-                <Button variant="secondary" onClick={onRetake}>
-                    <RefreshCw className="mr-2 h-4 w-4" /> Take Another Test
-                </Button>
-            </CardFooter>
-        </Card>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+            <Card>
+                <CardHeader className="text-center">
+                    <CardTitle>Your Result</CardTitle>
+                    <CardDescription>Based on your answers for the {questionnaireId.toUpperCase()} questionnaire.</CardDescription>
+                </CardHeader>
+                <CardContent className="text-center space-y-4">
+                    <p className="text-6xl font-bold">{score}</p>
+                    <p className={`text-2xl font-semibold ${riskCategory === 'High Risk' ? 'text-destructive' : riskCategory === 'Moderate Risk' ? 'text-yellow-600' : 'text-green-600'}`}>
+                        {riskCategory}
+                    </p>
+                    <div className="p-4 bg-muted rounded-md border text-left">
+                        <h4 className="font-semibold mb-2">Recommendations:</h4>
+                        <p className="text-muted-foreground">{recommendations}</p>
+                    </div>
+                </CardContent>
+                <CardFooter className='flex-col sm:flex-row justify-center gap-4'>
+                    <Button asChild variant="outline">
+                        <Link href="/counselor-booking">
+                            <Calendar className="mr-2 h-4 w-4" /> Book Counselor
+                        </Link>
+                    </Button>
+                    <Button asChild>
+                        <Link href="/resources">
+                           <BookOpen className="mr-2 h-4 w-4" /> View Resources
+                        </Link>
+                    </Button>
+                    <Button variant="secondary" onClick={onRetake}>
+                        <RefreshCw className="mr-2 h-4 w-4" /> Take Another Test
+                    </Button>
+                </CardFooter>
+            </Card>
+        </motion.div>
     );
 }
 
@@ -175,40 +180,59 @@ export function ScreeningTool() {
         setTestState('selecting');
         setResult(null);
     };
+    
+    const cardVariants = {
+        hidden: { opacity: 0, y: 20 },
+        visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+    };
 
     if (!user.loggedIn) {
         return (
-            <Card className="max-w-2xl mx-auto text-center">
-                <CardHeader>
-                    <CardTitle>Login Required</CardTitle>
-                    <CardDescription>You need to be logged in to access the screening tool.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Button asChild>
-                        <Link href="/login">Login to Continue</Link>
-                    </Button>
-                </CardContent>
-            </Card>
+            <motion.div
+                variants={cardVariants}
+                initial="hidden"
+                animate="visible"
+                className="max-w-2xl mx-auto"
+            >
+                <Card className="text-center">
+                    <CardHeader>
+                        <CardTitle>Login Required</CardTitle>
+                        <CardDescription>You need to be logged in to access the screening tool.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <Button asChild>
+                            <Link href="/login">Login to Continue</Link>
+                        </Button>
+                    </CardContent>
+                </Card>
+            </motion.div>
         )
     }
 
   return (
     <div className="max-w-2xl mx-auto">
         {testState === 'selecting' && (
-            <Card>
-                <CardHeader>
-                    <CardTitle>Select a Screening Test</CardTitle>
-                    <CardDescription>Choose one of the following confidential questionnaires to begin.</CardDescription>
-                </CardHeader>
-                <CardContent className="grid gap-4 md:grid-cols-2">
-                    {screeningQuestionnaires.map(q => (
-                        <Button key={q.id} variant="outline" size="lg" className="h-24 flex-col gap-2" onClick={() => handleStart(q.id)}>
-                            <span className="text-lg font-semibold">{q.title}</span>
-                            <span className="text-sm text-muted-foreground">{q.questions.length} questions</span>
-                        </Button>
-                    ))}
-                </CardContent>
-            </Card>
+            <motion.div
+                variants={cardVariants}
+                initial="hidden"
+                animate="visible"
+                whileHover={{ y: -5, scale: 1.02 }}
+            >
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Select a Screening Test</CardTitle>
+                        <CardDescription>Choose one of the following confidential questionnaires to begin.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="grid gap-4 md:grid-cols-2">
+                        {screeningQuestionnaires.map(q => (
+                            <Button key={q.id} variant="outline" size="lg" className="h-24 flex-col gap-2" onClick={() => handleStart(q.id)}>
+                                <span className="text-lg font-semibold">{q.title}</span>
+                                <span className="text-sm text-muted-foreground">{q.questions.length} questions</span>
+                            </Button>
+                        ))}
+                    </CardContent>
+                </Card>
+            </motion.div>
         )}
 
         {testState === 'active' && (
@@ -226,9 +250,14 @@ export function ScreeningTool() {
             />
         )}
 
-        <p className="text-xs text-muted-foreground text-center mt-8 p-4 border rounded-md">
+        <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.5 }}
+            className="text-xs text-muted-foreground text-center mt-8 p-4 border rounded-md"
+        >
             <strong>Disclaimer:</strong> This screening is not a diagnostic tool. Please consult with a healthcare professional for a formal diagnosis and treatment. OpenMindHub does not provide medical advice.
-        </p>
+        </motion.p>
     </div>
   );
 }

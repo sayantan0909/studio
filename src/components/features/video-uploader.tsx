@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef } from "react";
@@ -7,6 +8,7 @@ import { Upload, Loader2, AlertTriangle } from "lucide-react";
 import { analyzeVideo } from "@/ai/flows/analyze-video-input";
 import { useToast } from "@/hooks/use-toast";
 import { Input } from "../ui/input";
+import { motion } from "framer-motion";
 
 const MAX_FILE_SIZE_MB = 10;
 
@@ -68,60 +70,76 @@ export function VideoUploader() {
     };
   };
 
+  const cardVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  };
+
   return (
-    <Card className="max-w-2xl mx-auto">
-      <CardHeader className="text-center">
-        <CardTitle>Upload a Video</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col items-center gap-6">
-        <Input
-          type="file"
-          accept="video/*"
-          onChange={handleFileChange}
-          ref={fileInputRef}
-          className="w-full"
-          aria-label="Upload video"
-        />
+    <motion.div
+      variants={cardVariants}
+      initial="hidden"
+      animate="visible"
+      whileHover={{ y: -5, scale: 1.02 }}
+    >
+      <Card className="max-w-2xl mx-auto">
+        <CardHeader className="text-center">
+          <CardTitle>Upload a Video</CardTitle>
+        </CardHeader>
+        <CardContent className="flex flex-col items-center gap-6">
+          <Input
+            type="file"
+            accept="video/*"
+            onChange={handleFileChange}
+            ref={fileInputRef}
+            className="w-full"
+            aria-label="Upload video"
+          />
 
-        {selectedFile && (
-          <p className="text-sm text-muted-foreground">
-            Selected: {selectedFile.name} ({(selectedFile.size / 1024 / 1024).toFixed(2)} MB)
-          </p>
-        )}
-
-        <Button
-          size="lg"
-          onClick={handleAnalysis}
-          disabled={isLoading || !selectedFile}
-          className="w-48"
-        >
-          {isLoading ? (
-            <>
-              <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-              Analyzing...
-            </>
-          ) : (
-            <>
-              <Upload className="mr-2 h-5 w-5" />
-              Analyze Video
-            </>
+          {selectedFile && (
+            <p className="text-sm text-muted-foreground">
+              Selected: {selectedFile.name} ({(selectedFile.size / 1024 / 1024).toFixed(2)} MB)
+            </p>
           )}
-        </Button>
 
-        {error && (
-          <div className="flex items-center gap-2 text-destructive">
-            <AlertTriangle className="h-5 w-5" />
-            <p>{error}</p>
-          </div>
-        )}
+          <Button
+            size="lg"
+            onClick={handleAnalysis}
+            disabled={isLoading || !selectedFile}
+            className="w-48"
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                Analyzing...
+              </>
+            ) : (
+              <>
+                <Upload className="mr-2 h-5 w-5" />
+                Analyze Video
+              </>
+            )}
+          </Button>
 
-        {summary && (
-          <div className="w-full p-4 bg-muted rounded-md border">
-            <h3 className="font-semibold mb-2">Video Summary:</h3>
-            <p className="text-muted-foreground">{summary}</p>
-          </div>
-        )}
-      </CardContent>
-    </Card>
+          {error && (
+            <div className="flex items-center gap-2 text-destructive">
+              <AlertTriangle className="h-5 w-5" />
+              <p>{error}</p>
+            </div>
+          )}
+
+          {summary && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="w-full p-4 bg-muted rounded-md border"
+            >
+              <h3 className="font-semibold mb-2">Video Summary:</h3>
+              <p className="text-muted-foreground">{summary}</p>
+            </motion.div>
+          )}
+        </CardContent>
+      </Card>
+    </motion.div>
   );
 }

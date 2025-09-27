@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -12,6 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns";
 import { Calendar as CalendarIcon, CheckCircle, Loader2 } from "lucide-react";
+import { motion } from "framer-motion";
 
 export default function CounselorBookingPage() {
   const [name, setName] = useState("");
@@ -60,31 +62,49 @@ export default function CounselorBookingPage() {
     setIsLoading(false);
     setIsBooked(true);
   };
+  
+  const cardVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
+  };
 
   if (isBooked) {
     return (
       <div className="container py-12 md:py-16 flex items-center justify-center">
-        <Card className="max-w-md w-full text-center">
-          <CardHeader>
-            <div className="mx-auto bg-green-100 dark:bg-green-900/50 rounded-full p-3 w-fit">
-              <CheckCircle className="h-12 w-12 text-green-600 dark:text-green-400" />
-            </div>
-            <CardTitle className="mt-4">Booking Confirmed!</CardTitle>
-            <CardDescription>
-              Your appointment has been successfully scheduled. We will contact you at the provided number.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button onClick={() => setIsBooked(false)}>Book Another Session</Button>
-          </CardContent>
-        </Card>
+        <motion.div
+          variants={cardVariants}
+          initial="hidden"
+          animate="visible"
+          className="max-w-md w-full"
+        >
+          <Card className="text-center">
+            <CardHeader>
+              <div className="mx-auto bg-green-100 dark:bg-green-900/50 rounded-full p-3 w-fit">
+                <CheckCircle className="h-12 w-12 text-green-600 dark:text-green-400" />
+              </div>
+              <CardTitle className="mt-4">Booking Confirmed!</CardTitle>
+              <CardDescription>
+                Your appointment has been successfully scheduled. We will contact you at the provided number.
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button onClick={() => setIsBooked(false)}>Book Another Session</Button>
+            </CardContent>
+          </Card>
+        </motion.div>
       </div>
     );
   }
 
   return (
     <div className="container py-12 md:py-16">
-      <div className="max-w-md mx-auto">
+      <motion.div
+        variants={cardVariants}
+        initial="hidden"
+        animate="visible"
+        whileHover={{ y: -5, scale: 1.02 }}
+        className="max-w-md mx-auto"
+      >
         <Card>
           <CardHeader className="text-center">
             <CardTitle>Book a Counseling Session</CardTitle>
@@ -157,7 +177,7 @@ export default function CounselorBookingPage() {
             </form>
           </CardContent>
         </Card>
-      </div>
+      </motion.div>
     </div>
   );
 }
