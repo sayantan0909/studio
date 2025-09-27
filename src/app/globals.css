@@ -6,6 +6,15 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.bg-main-gradient {
+  @apply bg-gradient-to-r from-pink-50 via-white to-pink-100;
+}
+
+.dark .bg-main-gradient {
+  /* You can define a dark mode gradient here if needed */
+  @apply bg-gray-900;
+}
+
 @layer base {
   :root {
     --background: 210 40% 98%;

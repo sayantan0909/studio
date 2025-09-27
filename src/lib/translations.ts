@@ -2,6 +2,9 @@ export const availableLanguages = {
   en: "English",
   es: "Español",
   fr: "Français",
+  hi: "हिन्दी",
+  bn: "বাংলা",
+  ku: "کٲشُر اُردو",
 };
 
 export const translations = {
@@ -25,6 +28,27 @@ export const translations = {
     translator: "Traducteur",
     community: "Communauté",
     resource_hub: "Centre de Ressources",
+  },
+  hi: {
+    audio_recognition: "ऑडियो पहचान",
+    video_recognition: "वीडियो पहचान",
+    translator: "अनुवादक",
+    community: "समुदाय",
+    resource_hub: "संसाधन केंद्र",
+  },
+  bn: {
+    audio_recognition: "অডিও স্বীকৃতি",
+    video_recognition: "ভিডিও স্বীকৃতি",
+    translator: "অনুবাদক",
+    community: "সম্প্রদায়",
+    resource_hub: "রিসোর্স হাব",
+  },
+  ku: {
+    audio_recognition: "آڈیو شناخت",
+    video_recognition: "ویڈیو شناخت",
+    translator: "مترجم",
+    community: "برادری",
+    resource_hub: "وسائل مرکز",
   },
 };
 

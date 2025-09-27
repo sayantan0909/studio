@@ -15,7 +15,7 @@ const ptSans = PT_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "MindFlow",
+  title: "OpenMindHub",
   description: "AI-powered mental wellness companion.",
 };
 
@@ -34,7 +34,7 @@ export default function RootLayout({
         )}
       >
         <MainProviders>
-          <div className="relative flex min-h-dvh flex-col bg-background">
+          <div className="relative flex min-h-dvh flex-col bg-main-gradient">
             <Header />
             <AppProviders>
               <main className="flex-1 pb-24">{children}</main>

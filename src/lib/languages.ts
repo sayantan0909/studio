@@ -11,4 +11,6 @@ export const languages = [
   { code: "zh", name: "Chinese" },
   { code: "ar", name: "Arabic" },
   { code: "hi", name: "Hindi" },
+  { code: "bn", name: "Bengali" },
+  { code: "ku", name: "Kashmiri Urdu" },
 ];

@@ -1,9 +1,9 @@
 "use client";
 
-import { translations, TranslationKey } from "@/lib/translations";
+import { translations, TranslationKey, availableLanguages } from "@/lib/translations";
 import React, { createContext, useContext, useState, useEffect } from "react";
 
-type Language = "en" | "es" | "fr";
+type Language = keyof typeof availableLanguages;
 
 interface LanguageContextType {
   language: Language;
@@ -20,7 +20,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const browserLang = navigator.language.split("-")[0];
-    if (["en", "es", "fr"].includes(browserLang)) {
+    if (Object.keys(availableLanguages).includes(browserLang)) {
       setLanguage(browserLang as Language);
     }
   }, []);
