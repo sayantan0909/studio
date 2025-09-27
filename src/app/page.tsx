@@ -1,3 +1,6 @@
+
+"use client";
+
 import {
   Accordion,
   AccordionContent,
@@ -11,10 +14,16 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { CheckCircle2, BotMessageSquare, Users, Languages, AudioLines, Video } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 
 export default function Home() {
   const heroImage = PlaceHolderImages.find(p => p.id === "hero-background");
   const testimonials = PlaceHolderImages.filter(p => p.id.startsWith("avatar-"));
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0 },
+  };
 
   return (
     <div className="flex flex-col min-h-dvh">
@@ -88,42 +97,78 @@ export default function Home() {
           <div className="container px-4 md:px-6">
             <h2 className="text-3xl font-bold tracking-tighter text-center mb-12">Our Features</h2>
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              <Card>
-                <CardHeader className="flex flex-row items-center gap-4">
-                  <AudioLines className="h-8 w-8 text-accent" />
-                  <CardTitle>AI Audio Recognition</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">Transcribe your voice notes into text and gain clarity on your spoken thoughts.</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="flex flex-row items-center gap-4">
-                  <Video className="h-8 w-8 text-accent" />
-                  <CardTitle>AI Video Analysis</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">Get summaries of your video diaries, helping you reflect on your visual expressions.</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="flex flex-row items-center gap-4">
-                  <Users className="h-8 w-8 text-accent" />
-                  <CardTitle>Peer Support Forum</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">Connect with others on a similar journey in a safe and supportive community space.</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardHeader className="flex flex-row items-center gap-4">
-                  <Languages className="h-8 w-8 text-accent" />
-                  <CardTitle>Multilingual Support</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">Use our app in your native language and translate content with our powerful AI tool.</p>
-                </CardContent>
-              </Card>
+              <motion.div
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+              >
+                <Card className="h-full">
+                  <CardHeader className="flex flex-row items-center gap-4">
+                    <AudioLines className="h-8 w-8 text-accent" />
+                    <CardTitle>AI Audio Recognition</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">Transcribe your voice notes into text and gain clarity on your spoken thoughts.</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+              <motion.div
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+              >
+                <Card className="h-full">
+                  <CardHeader className="flex flex-row items-center gap-4">
+                    <Video className="h-8 w-8 text-accent" />
+                    <CardTitle>AI Video Analysis</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">Get summaries of your video diaries, helping you reflect on your visual expressions.</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+              <motion.div
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+              >
+                <Card className="h-full">
+                  <CardHeader className="flex flex-row items-center gap-4">
+                    <Users className="h-8 w-8 text-accent" />
+                    <CardTitle>Peer Support Forum</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">Connect with others on a similar journey in a safe and supportive community space.</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+              <motion.div
+                variants={cardVariants}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+                whileHover={{ y: -5, scale: 1.02 }}
+              >
+                <Card className="h-full">
+                  <CardHeader className="flex flex-row items-center gap-4">
+                    <Languages className="h-8 w-8 text-accent" />
+                    <CardTitle>Multilingual Support</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-muted-foreground">Use our app in your native language and translate content with our powerful AI tool.</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
             </div>
           </div>
         </section>
