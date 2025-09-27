@@ -21,6 +21,7 @@ export function Header() {
     { href: "/translate", label: t("translator") },
     { href: "/community", label: t("community") },
     { href: "/screening", label: "Screening Test" },
+    { href: "/resources", label: t("resource_hub") },
   ];
 
   return (
