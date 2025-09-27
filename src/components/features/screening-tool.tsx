@@ -5,12 +5,12 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from '@/components/ui/carousel';
 import { Progress } from '@/components/ui/progress';
 import { screeningQuestionnaires, answerOptions, Questionnaire, getRecommendations } from '@/lib/screening-questions';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2 } from 'lucide-react';
+import { Loader2, Calendar, BookOpen, RefreshCw } from 'lucide-react';
+import Link from 'next/link';
 
 const QuestionnaireCarousel = ({ questionnaire, onComplete }: { questionnaire: Questionnaire; onComplete: (score: number, answers: { questionId: string; value: number }[]) => void }) => {
     const [api, setApi] = useState<CarouselApi>();
@@ -35,12 +35,11 @@ const QuestionnaireCarousel = ({ questionnaire, onComplete }: { questionnaire: Q
             if (current < totalQuestions) {
                 api?.scrollNext();
             } else if (Object.keys(newAnswers).length === totalQuestions) {
-                // Last question answered, calculate score
                 const score = Object.values(newAnswers).reduce((sum, val) => sum + val, 0);
                 const answerArray = Object.entries(newAnswers).map(([questionId, value]) => ({ questionId, value }));
                 onComplete(score, answerArray);
             }
-        }, 300); // Small delay for better UX
+        }, 300);
     };
     
     const progress = (current / totalQuestions) * 100;
@@ -79,23 +78,33 @@ const QuestionnaireCarousel = ({ questionnaire, onComplete }: { questionnaire: Q
     );
 };
 
-const ResultScreen = ({ score, questionnaireId, onRetake, onSave }: { score: number; questionnaireId: 'gad-7' | 'phq-9'; onRetake: () => void; onSave: () => Promise<void> }) => {
-    const [isSaving, setIsSaving] = useState(false);
-    
+const ResultScreen = ({ score, questionnaireId, onRetake }: { score: number; questionnaireId: 'gad-7' | 'phq-9'; onRetake: () => void; }) => {
     const getRiskCategory = () => {
         if (score <= 5) return 'Low Risk';
         if (score <= 10) return 'Moderate Risk';
+        // For PHQ-9, scores 11-27 are in different categories, but for simplicity we'll group them.
+        // For GAD-7, 11+ is severe anxiety.
         return 'High Risk';
     };
 
     const riskCategory = getRiskCategory();
     const recommendations = getRecommendations(riskCategory);
 
-    const handleSave = async () => {
-        setIsSaving(true);
-        await onSave();
-        setIsSaving(false);
-    }
+    // This would be a call to a Firestore saving function
+    const handleSaveResult = async () => {
+        console.log("Saving result:", {
+            // userId: "current_user_id", // Replace with actual user ID from Firebase Auth
+            questionnaireId: questionnaireId,
+            score: score,
+            category: riskCategory,
+            timestamp: new Date().toISOString(),
+        });
+        // Here you would add the logic to write to Firestore
+    };
+
+    useEffect(() => {
+        handleSaveResult();
+    }, []);
 
     return (
         <Card>
@@ -113,10 +122,19 @@ const ResultScreen = ({ score, questionnaireId, onRetake, onSave }: { score: num
                     <p className="text-muted-foreground">{recommendations}</p>
                 </div>
             </CardContent>
-            <CardFooter className='justify-center gap-4'>
-                <Button variant="outline" onClick={onRetake}>Take Again</Button>
-                <Button onClick={handleSave} disabled={isSaving}>
-                    {isSaving ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Saving...</> : "Finish & Save"}
+            <CardFooter className='flex-col sm:flex-row justify-center gap-4'>
+                <Button asChild variant="outline">
+                    <Link href="/counselor-booking">
+                        <Calendar className="mr-2 h-4 w-4" /> Book Counselor
+                    </Link>
+                </Button>
+                <Button asChild>
+                    <Link href="/resources">
+                       <BookOpen className="mr-2 h-4 w-4" /> View Resources
+                    </Link>
+                </Button>
+                <Button variant="secondary" onClick={onRetake}>
+                    <RefreshCw className="mr-2 h-4 w-4" /> Take Another Test
                 </Button>
             </CardFooter>
         </Card>
@@ -130,7 +148,19 @@ export function ScreeningTool() {
     const [result, setResult] = useState<{ score: number; answers: { questionId: string; value: number }[] } | null>(null);
     const { toast } = useToast();
 
+    // Placeholder for Firebase Auth user state
+    const [user, setUser] = useState({ loggedIn: true }); 
+
     const handleStart = (testId: 'gad-7' | 'phq-9') => {
+        if (!user.loggedIn) {
+            toast({
+                title: "Authentication Required",
+                description: "Please log in to start the screening test.",
+                variant: "destructive"
+            });
+            // You can also redirect to login page here: router.push('/login');
+            return;
+        }
         setActiveTest(testId);
         setTestState('active');
         setResult(null);
@@ -146,28 +176,21 @@ export function ScreeningTool() {
         setResult(null);
     };
 
-    const handleSaveResult = async () => {
-        // This is a placeholder for saving to Firestore.
-        // In a real app, you would import your Firestore instance and use it here.
-        // e.g., import { firestore } from '@/lib/firebase';
-        // await addDoc(collection(firestore, 'screening_results'), { ... });
-        console.log("Saving result:", {
-            // userId: "current_user_id", // Replace with actual user ID
-            questionnaireId: activeTest,
-            score: result?.score,
-            answers: result?.answers,
-            category: result?.score !== null ? (result!.score <= 5 ? 'Low Risk' : result!.score <= 10 ? 'Moderate Risk' : 'High Risk') : null,
-            timestamp: new Date().toISOString(),
-        });
-
-        // Simulate network request
-        await new Promise(resolve => setTimeout(resolve, 1000));
-
-        toast({
-            title: "Result Saved",
-            description: "Your screening result has been saved successfully.",
-        });
-    };
+    if (!user.loggedIn) {
+        return (
+            <Card className="max-w-2xl mx-auto text-center">
+                <CardHeader>
+                    <CardTitle>Login Required</CardTitle>
+                    <CardDescription>You need to be logged in to access the screening tool.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Button asChild>
+                        <Link href="/login">Login to Continue</Link>
+                    </Button>
+                </CardContent>
+            </Card>
+        )
+    }
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -175,7 +198,7 @@ export function ScreeningTool() {
             <Card>
                 <CardHeader>
                     <CardTitle>Select a Screening Test</CardTitle>
-                    <CardDescription>Choose one of the following questionnaires to begin.</CardDescription>
+                    <CardDescription>Choose one of the following confidential questionnaires to begin.</CardDescription>
                 </CardHeader>
                 <CardContent className="grid gap-4 md:grid-cols-2">
                     {screeningQuestionnaires.map(q => (
@@ -200,12 +223,11 @@ export function ScreeningTool() {
                 score={result.score} 
                 questionnaireId={activeTest}
                 onRetake={handleReset}
-                onSave={handleSaveResult}
             />
         )}
 
         <p className="text-xs text-muted-foreground text-center mt-8 p-4 border rounded-md">
-            <strong>Disclaimer:</strong> This screening is not a diagnostic tool. Please consult with a healthcare professional for a formal diagnosis and treatment.
+            <strong>Disclaimer:</strong> This screening is not a diagnostic tool. Please consult with a healthcare professional for a formal diagnosis and treatment. OpenMindHub does not provide medical advice.
         </p>
     </div>
   );

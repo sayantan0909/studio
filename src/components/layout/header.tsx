@@ -30,7 +30,7 @@ export function Header() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Bot className="h-6 w-6 text-primary" />
             <span className="hidden font-bold sm:inline-block">
-              MindFlow
+              OpenMindHub
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
@@ -69,7 +69,7 @@ export function Header() {
         </div>
         <Link href="/" className="md:hidden flex items-center space-x-2 mx-auto">
             <Bot className="h-6 w-6 text-primary" />
-            <span className="font-bold">MindFlow</span>
+            <span className="font-bold">OpenMindHub</span>
         </Link>
 
 

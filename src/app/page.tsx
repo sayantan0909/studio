@@ -34,7 +34,7 @@ export default function Home() {
           <div className="absolute inset-0 bg-black/50" />
           <div className="relative z-10 container px-4 md:px-6">
             <h1 className="text-4xl md:text-6xl font-bold tracking-tighter mb-4 animate-fade-in-down">
-              Welcome to MindFlow
+              Welcome to OpenMindHub
             </h1>
             <p className="max-w-[700px] mx-auto text-lg md:text-xl text-neutral-200 mb-8 animate-fade-in-up">
               Your personal AI-powered companion for mental wellness. Understand your thoughts and feelings like never before.
@@ -137,7 +137,7 @@ export default function Home() {
                 <Card key={testimonial.id} className="flex flex-col">
                   <CardContent className="pt-6 flex-1">
                     <p className="text-muted-foreground mb-4">
-                      {i === 0 && "MindFlow has been a game-changer for my mental health. The AI insights are surprisingly accurate."}
+                      {i === 0 && "OpenMindHub has been a game-changer for my mental health. The AI insights are surprisingly accurate."}
                       {i === 1 && "Being able to just talk and get a transcript is amazing. It helps me process things so much better."}
                       {i === 2 && "The community is so supportive. It's great to know I'm not alone."}
                     </p>
@@ -149,7 +149,7 @@ export default function Home() {
                     </Avatar>
                     <div>
                       <p className="font-semibold">{['Jane Doe', 'Alex Smith', 'Maria Garcia'][i]}</p>
-                      <p className="text-sm text-muted-foreground">MindFlow User</p>
+                      <p className="text-sm text-muted-foreground">OpenMindHub User</p>
                     </div>
                   </CardHeader>
                 </Card>
@@ -176,9 +176,9 @@ export default function Home() {
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3">
-                <AccordionTrigger>Is MindFlow a replacement for therapy?</AccordionTrigger>
+                <AccordionTrigger>Is OpenMindHub a replacement for therapy?</AccordionTrigger>
                 <AccordionContent>
-                  No. MindFlow is a tool for self-reflection and peer support. It is not a substitute for professional medical advice, diagnosis, or treatment.
+                  No. OpenMindHub is a tool for self-reflection and peer support. It is not a substitute for professional medical advice, diagnosis, or treatment.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>

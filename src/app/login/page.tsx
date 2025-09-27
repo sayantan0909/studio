@@ -16,7 +16,7 @@ export default function LoginPage() {
     <div className="flex items-center justify-center min-h-[calc(100vh-10rem)]">
       <Card className="w-full max-w-sm">
         <CardHeader>
-          <CardTitle className="text-2xl">Login</CardTitle>
+          <CardTitle className="text-2xl">Login to OpenMindHub</CardTitle>
           <CardDescription>
             Enter your email below to login to your account.
           </CardDescription>
