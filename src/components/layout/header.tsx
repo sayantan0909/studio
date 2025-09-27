@@ -20,6 +20,7 @@ export function Header() {
     { href: "/video", label: t("video_recognition") },
     { href: "/translate", label: t("translator") },
     { href: "/community", label: t("community") },
+    { href: "/screening", label: "Screening Test" },
   ];
 
   return (
