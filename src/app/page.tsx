@@ -172,7 +172,7 @@ export default function Home() {
               <AccordionItem value="item-2">
                 <AccordionTrigger>How does the AI work?</AccordionTrigger>
                 <AccordionContent>
-                  We use state-of-the-art AI models to transcribe audio and analyze video content. The AI is trained to identify patterns and themes to provide you with helpful insights, not to diagnose or replace professional help.
+                  We use state-of-the-art AI models to transcribe audio and analyze video content. The AI is trained to identify patterns and themes to provide you with helpful insights, not to diagnose or to replace professional help.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="item-3">
