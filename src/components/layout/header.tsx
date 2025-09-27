@@ -1,7 +1,8 @@
+
 "use client";
 
 import Link from "next/link";
-import { Bot, Menu, Mountain } from "lucide-react";
+import { Bot, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -16,11 +17,11 @@ import { LanguageSwitcher } from "./language-switcher";
 export function Header() {
   const { t } = useLanguage();
   const navLinks = [
-    { href: "/audio", label: t("audio_recognition") },
-    { href: "/video", label: t("video_recognition") },
-    { href: "/translate", label: t("translator") },
+    { href: "/audio-recognition", label: t("audio_recognition") },
+    { href: "/video-recognition", label: t("video_recognition") },
+    { href: "/translator", label: t("translator") },
     { href: "/community", label: t("community") },
-    { href: "/screening", label: "Screening Test" },
+    { href: "/screening-test", label: "Screening Test" },
     { href: "/resources", label: t("resource_hub") },
   ];
 
@@ -35,6 +36,12 @@ export function Header() {
             </span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium">
+             <Link
+                href="/dashboard"
+                className="transition-colors hover:text-foreground/80 text-foreground/60"
+              >
+                Dashboard
+              </Link>
             {navLinks.map((link) => (
               <Link
                 key={link.href}
@@ -59,6 +66,9 @@ export function Header() {
             <DropdownMenuContent align="start">
               <Link href="/" passHref>
                 <DropdownMenuItem>Home</DropdownMenuItem>
+              </Link>
+               <Link href="/dashboard" passHref>
+                <DropdownMenuItem>Dashboard</DropdownMenuItem>
               </Link>
               {navLinks.map((link) => (
                 <Link key={link.href} href={link.href} passHref>
