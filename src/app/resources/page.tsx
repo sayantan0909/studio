@@ -1,72 +1,97 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { BookOpen, Video, Zap } from "lucide-react";
+"use client";
+
+import { useState } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogFooter,
+} from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { FileText, Youtube, Music, Gamepad2 } from "lucide-react";
 import Link from "next/link";
 
-// Mock data, to be replaced with data from Firestore `resources` collection
-const resources = [
-    {
-        id: "res1",
-        type: "article",
-        title: "Understanding Anxiety: A Beginner's Guide",
-        description: "Learn about the common symptoms of anxiety and simple grounding techniques.",
-        link: "#"
-    },
-    {
-        id: "res2",
-        type: "video",
-        title: "5-Minute Guided Meditation for Stress Relief",
-        description: "Follow this short guided meditation to calm your mind and reduce stress.",
-        link: "#"
-    },
-    {
-        id: "res3",
-        type: "tool",
-        title: "Breathing Exercise Tool",
-        description: "Use this interactive tool to practice box breathing, a powerful relaxation technique.",
-        link: "#"
-    },
-    {
-        id: "res4",
-        type: "article",
-        title: "The Link Between Sleep and Mental Health",
-        description: "Discover why good sleep is crucial for your emotional well-being.",
-        link: "#"
-    },
+const resourceCategories = [
+  {
+    title: "PDFs",
+    icon: <FileText className="h-12 w-12 text-primary" />,
+    description: "Helpful guides and reading materials.",
+  },
+  {
+    title: "Mental Health Videos",
+    icon: <Youtube className="h-12 w-12 text-primary" />,
+    description: "Guided meditations, talks, and tips.",
+  },
+  {
+    title: "Motivational Songs & Music",
+    icon: <Music className="h-12 w-12 text-primary" />,
+    description: "Playlists to uplift and inspire you.",
+  },
+  {
+    title: "Health Care Games",
+    icon: <Gamepad2 className="h-12 w-12 text-primary" />,
+    description: "Engaging games to relax your mind.",
+  },
 ];
 
-const resourceIcons = {
-    article: <BookOpen className="h-6 w-6 text-accent" />,
-    video: <Video className="h-6 w-6 text-accent" />,
-    tool: <Zap className="h-6 w-6 text-accent" />,
-}
-
 export default function ResourcesPage() {
+  const [isAlertOpen, setIsAlertOpen] = useState(false);
+
+  const handleCardClick = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsAlertOpen(true);
+  };
+
   return (
     <div className="container py-12 md:py-16">
       <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold tracking-tighter">Resources</h1>
+        <h1 className="text-4xl font-bold tracking-tighter">Resource Hub</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">
-          A curated list of articles, videos, and tools to support your mental wellness journey.
+          Explore a curated collection of resources to support your mental
+          wellness journey.
         </p>
       </div>
 
-      <div className="grid gap-6 max-w-4xl mx-auto">
-        {resources.map((resource) => (
-          <Link href={resource.link} key={resource.id} legacyBehavior>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+        {resourceCategories.map((category) => (
+          <Link href="#" key={category.title} onClick={handleCardClick} legacyBehavior>
             <a className="block hover:no-underline">
-                <Card className="hover:border-primary/50 hover:shadow-md transition-all duration-200">
-                    <CardHeader className="flex flex-row items-start gap-4">
-                        <div>{resourceIcons[resource.type as keyof typeof resourceIcons]}</div>
-                        <div className="flex-1">
-                            <CardTitle className="text-xl">{resource.title}</CardTitle>
-                            <CardDescription className="pt-2">{resource.description}</CardDescription>
-                        </div>
-                    </CardHeader>
-                </Card>
+              <Card className="text-center h-full hover:border-primary/50 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
+                <CardHeader>
+                  <div className="mx-auto bg-primary/10 rounded-full p-4 w-fit mb-4">
+                    {category.icon}
+                  </div>
+                  <CardTitle>{category.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="text-muted-foreground">{category.description}</p>
+                </CardContent>
+              </Card>
             </a>
           </Link>
         ))}
       </div>
+
+      <AlertDialog open={isAlertOpen} onOpenChange={setIsAlertOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-center text-2xl">
+              ⚙️ Working in Progress!
+            </AlertDialogTitle>
+            <AlertDialogDescription className="text-center pt-2">
+              This feature is currently under development. Please check back later.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <Button onClick={() => setIsAlertOpen(false)} className="w-full">
+              Close
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
